@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear Love ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffd6e7, #ffeff5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Floating background hearts */
+.floating {
+    position: fixed;
+    color: #ff6b9d;
+    font-size: 25px;
+    animation: float 5s infinite ease-in-out;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-40px) rotate(25deg); }
+}
+
+/* QUESTION CARD */
+.card {
+    width: 300px;
+    min-height: 330px;
+    background: #ffc1d5;
+    border: 4px solid #f48caf;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px #e78ba766;
+    text-align: center;
+    padding: 30px 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.card h2 {
+    color: #6c2443;
+    font-size: 21px;
+    margin-bottom: 25px;
+    min-height: 50px;
+}
+
+/* HEART ANIMATION */
+.heart-area {
+    position: relative;
+    width: 170px;
+    height: 145px;
+    margin: 10px auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.big-heart {
+    font-size: 100px;
+    animation: heartbeat 1.5s infinite;
+    z-index: 1;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: rotate(-10deg) scale(1);
+    }
+    50% {
+        transform: rotate(10deg) scale(1.2);
+    }
+}
+
+/* ROTATING OUTSIDE HEARTS */
+.orbit {
+    position: absolute;
+    width: 170px;
+    height: 140px;
+    animation: rotate 5s linear infinite;
+}
+
+.orbit span {
+    position: absolute;
+    font-size: 27px;
+}
+
+.orbit span:nth-child(1) {
+    top: 0;
+    left: 70px;
+}
+
+.orbit span:nth-child(2) {
+    right: 0;
+    top: 60px;
+}
+
+.orbit span:nth-child(3) {
+    bottom: 0;
+    left: 70px;
+}
+
+.orbit span:nth-child(4) {
+    left: 0;
+    top: 60px;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* BUTTONS */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 13px 30px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff386d;
+    color: white;
+    box-shadow: 0 4px 10px #d94a75;
+}
+
+#yes:hover {
+    transform: scale(1.1);
+}
+
+#no {
+    background: #eeeeee;
+    color: #444;
+}
+
+/* LOVE LETTER PAGE */
+#lovePage {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #260b20, #090009 75%);
+    color: #ffe0ef;
+    z-index: 10;
+    overflow-y: auto;
+    text-align: center;
+    padding: 30px 15px 50px;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* TOP HEART */
+.top-heart {
+    font-family: Arial, sans-serif;
+    font-size: 110px;
+    color: #ff4d9d;
+    text-shadow: 0 0 20px #ff168b, 0 0 50px #ff168b;
+    animation: heartbeat 1.5s infinite;
+    margin: 30px 0 70px;
+}
+
+/* LETTER BOX */
+.letter {
+    position: relative;
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 45px 20px;
+    border: 2px solid #ff80bd;
+    border-radius: 25px;
+    background: rgba(255, 150, 200, 0.10);
+    box-shadow: 0 0 30px #ff168b55;
+}
+
+.letter h1 {
+    color: #ff8fc3;
+    font-size: 38px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 15px #ff168b;
+}
+
+.letter p {
+    font-size: 19px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.open-heart {
+    background: #ff70ae;
+    color: white;
+    border: 3px solid white;
+    outline: 2px solid #ffcc00;
+    border-radius: 50px;
+    padding: 15px 30px;
+    font-size: 18px;
+    box-shadow: 0 0 25px #ff4d9d;
+    margin-top: 15px;
+}
+
+.open-heart:hover {
+    transform: scale(1.08);
+}
+
+/* EXTRA MESSAGE */
+#extraLove {
+    display: none;
+    color: #ffb6d9;
+    margin-top: 25px;
+    font-size: 20px;
+    line-height: 1.7;
+    animation: appear 1s ease;
+}
+
+/* FALLING HEARTS */
+.falling-heart {
+    position: fixed;
+    top: -30px;
+    color: #ff70ae;
+    animation: fall 6s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 400px) {
+    .card {
+        width: 85%;
+    }
+
+    .letter {
+        padding: 35px 15px;
+    }
+
+    .letter p {
+        font-size: 17px;
+    }
+
+    .letter h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND HEARTS -->
+<div class="floating" style="top:10%;left:10%">💗</div>
+<div class="floating" style="top:20%;right:12%">💕</div>
+<div class="floating" style="bottom:15%;left:15%">💖</div>
+<div class="floating" style="bottom:20%;right:10%">💘</div>
+
+<!-- FIRST QUESTION -->
+<div class="card" id="questionCard">
+
+    <h2 id="question">
+        Will you be mine? 🥺
+    </h2>
+
+    <div class="heart-area">
+
+        <div class="orbit">
+            <span>💗</span>
+            <span>💖</span>
+            <span>💕</span>
+            <span>💘</span>
+        </div>
+
+        <div class="big-heart">❤️</div>
+
+    </div>
+
+    <div class="buttons" id="buttons">
+        <button id="yes" onclick="sayYes()">YES</button>
+        <button id="no" onclick="runAway()">NO</button>
+    </div>
+
+</div>
+
+<!-- LOVE LETTER -->
+<div id="lovePage">
+
+    <div class="top-heart">♥</div>
+
+    <div class="letter">
+
+        <h1>Dear Love ♡</h1>
+
+        <p>
+            My heart has something to tell you.<br>
+            You make ordinary moments<br>
+            special just by being part of them.<br>
+            No matter where life takes us,<br>
+            you'll always have a special place<br>
+            in my heart.
+        </p>
+
+        <br>
+
+        <p>
+            With all my love,<br>
+            <b>Forever Yours ❤️</b>
+        </p>
+
+        <button class="open-heart" onclick="openHeart()">
+            Open My Heart ♡
+        </button>
+
+        <div id="extraLove">
+            You are one of the most beautiful
+            parts of my life. 🥺❤️
+
+            <br><br>
+
+            Thank you for being you.
+            I hope you know how special you are to me.
+
+            <br><br>
+
+            I may not be perfect, but my feelings
+            for you are real. Forever yours. 💗
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* NO BUTTON MESSAGES */
+let noCount = 0;
+
+const messages = [
+    "Think again please 🥺😭",
+    "Please choose again 🥺"
+];
+
+function runAway() {
+
+    const no = document.getElementById("no");
+    const question = document.getElementById("question");
+
+    // Change the message
+    question.innerHTML = messages[noCount % messages.length];
+
+    noCount++;
+
+    // Move NO button
+    no.style.position = "fixed";
+
+    const maxX = window.innerWidth - no.offsetWidth - 10;
+    const maxY = window.innerHeight - no.offsetHeight - 10;
+
+    const x = Math.max(10, Math.random() * maxX);
+    const y = Math.max(10, Math.random() * maxY);
+
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+}
+
+/* YES BUTTON */
+function sayYes() {
+
+    document.getElementById("questionCard").style.display = "none";
+
+    document.getElementById("lovePage").style.display = "block";
+
+    // Falling hearts animation
+    setInterval(() => {
+
+        const heart = document.createElement("div");
+
+        heart.className = "falling-heart";
+        heart.innerHTML = ["💗", "💕", "💖", "❤️", "💘"][
+            Math.floor(Math.random() * 5)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+        document.getElementById("lovePage").appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+
+    }, 400);
+}
+
+/* OPEN MY HEART */
+function openHeart() {
+
+    document.getElementById("extraLove").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
+
+
+>
